@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syarat dan Ketentuan - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #2a63f0;
+            --light-bg: #f7f8fc;
+            --dark-gray: #1f2937;
+            --light-gray: #d1d5db;
+            --border-color: #eef2f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px; 
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; }
+        .logo { display: flex; align-items: center; text-decoration: none; margin-left: -15px; }
+        .logo img { height: 55px; }
+        .nav-links ul { list-style: none; display: flex; gap: 40px; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; }
+        
+        /* Konten Utama */
+        .terms-page {
+            padding: 60px 0;
+        }
+        .terms-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .terms-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .terms-header p {
+            color: #777;
+        }
+
+        .term-item {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        .term-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--border-color);
+            border-radius: 50%;
+        }
+        .term-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--primary-blue);
+        }
+        .term-text h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .term-text p, .term-text li {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .term-text ul {
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--dark-gray);
+            color: #fff;
+            padding: 60px 0;
+        }
+        .footer-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .footer-col h4 { font-size: 18px; margin-bottom: 15px; }
+        .footer-col a { display: block; color: var(--light-gray); text-decoration: none; margin-bottom: 10px; }
+        .footer-col a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .footer-bottom { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="logo.png.png" alt="Careerly Logo"></a>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="Tentang Kami.html">Tentang Kami</a></li>
+                    <li><a href="Cara Kerja.html">Cara Kerja</a></li>
+                    <li><a href="Ketentuan.html">Ketentuan</a></li>
+                    <li><a href="Privasi.html">Privasi</a></li>
+                    <li><a href="FAQ.html">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="terms-page">
+        <div class="container">
+            <div class="terms-header">
+                <h1>Syarat dan Ketentuan</h1>
+                <p>Terakhir diperbarui: 15 Oktober 2025</p>
+            </div>
+
+            <div class="term-item">
+                <div class="term-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg></div>
+                <div class="term-text">
+                    <h2>Akun Pengguna</h2>
+                    <p>Anda bertanggung jawab untuk menjaga kerahasiaan informasi akun Anda, termasuk kata sandi. Anda setuju untuk bertanggung jawab atas semua aktivitas yang terjadi di bawah akun Anda.</p>
+                </div>
+            </div>
+
+            <div class="term-item">
+                <div class="term-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                <div class="term-text">
+                    <h2>Penggunaan Layanan</h2>
+                    <p>Anda setuju untuk menggunakan layanan Careerly hanya untuk tujuan yang sah. Anda dilarang keras menyalin, mendistribusikan, atau memodifikasi konten tanpa izin tertulis dari kami.</p>
+                </div>
+            </div>
+            
+            <div class="term-item">
+                <div class="term-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75v10.5A2.25 2.25 0 004.5 19.5z" /></svg></div>
+                <div class="term-text">
+                    <h2>Pembayaran dan Langganan</h2>
+                    <p>Layanan premium kami memerlukan pembayaran. Dengan berlangganan, Anda setuju untuk membayar biaya yang berlaku. Semua pembayaran tidak dapat dikembalikan kecuali ditentukan lain oleh hukum.</p>
+                </div>
+            </div>
+
+            <div class="term-item">
+                <div class="term-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg></div>
+                <div class="term-text">
+                    <h2>Batasan Tanggung Jawab</h2>
+                    <p>Layanan kami disediakan "sebagaimana adanya". Careerly tidak menjamin bahwa layanan akan bebas dari kesalahan atau tanpa gangguan. Kami tidak bertanggung jawab atas kerugian yang timbul dari penggunaan layanan kami.</p>
+                </div>
+            </div>
+            
+            <div class="term-item">
+                <div class="term-icon"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.667 0l3.181-3.183m-4.991-2.695v-2.695A2.25 2.25 0 0016.5 6.25H7.5A2.25 2.25 0 005.25 8.5v2.695m11.25 0l-3.181 3.183a8.25 8.25 0 01-11.667 0l-3.181-3.183" /></svg></div>
+                <div class="term-text">
+                    <h2>Perubahan Ketentuan</h2>
+                    <p>Kami berhak untuk mengubah Syarat dan Ketentuan ini dari waktu ke waktu. Versi terbaru akan selalu tersedia di halaman ini. Dengan terus menggunakan layanan, Anda setuju pada ketentuan yang diperbarui.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-col"><h4>Layanan</h4><a href="Template ATS.html">Buat CV</a></div>
+                <div class="footer-col"><h4>Dukungan</h4><a href="Tentang Kami.html">Tentang Kami</a><a href="Kontak.html">Kontak</a><a href="FAQ.html">FAQ</a></div>
+                <div class="footer-col"><h4>Careerly</h4><a href="Privasi.html">Pernyataan Privasi & Cookie</a><a href="Ketentuan.html">Syarat dan Ketentuan</a><a href="Biaya.html">Biaya</a></div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

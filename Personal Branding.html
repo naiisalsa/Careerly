@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Branding - Careerly</title>
+    
+    <!-- Ambil Font dari Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- STYLE MULAI --- */
+        
+        /* 1. Reset Dasar */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 2. Pembungkus Utama (Container) */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 3. Header */
+        header {
+            background: white;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 40px;
+        }
+        
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img { height: 45px; }
+
+        .lang-badge {
+            font-weight: 600;
+            background: #eee;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* 4. Judul Utama (Hero) */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #2a63f0;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 5. Bagian Tips (Grid) */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #b3caff;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #2a63f0;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 6. Bagian Video YouTube (PERBAIKAN LAYOUT) */
+        .video-section {
+            margin-bottom: 80px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Wrapper link hanya di bagian gambar/thumbnail */
+        .video-link {
+            display: block;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9; /* Kunci rasio 16:9 */
+            background-color: #eee; /* Placeholder abu muda (bukan hitam) */
+            overflow: hidden;
+        }
+
+        .thumbnail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* WAJIB: Memastikan gambar memenuhi kotak tanpa gepeng */
+            transition: transform 0.5s ease; /* Efek zoom halus */
+        }
+
+        /* Efek Zoom saat Hover */
+        .video-link:hover .thumbnail-img {
+            transform: scale(1.05);
+        }
+
+        /* Tombol Play di Tengah */
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #ff0000; /* Merah YouTube */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            z-index: 2;
+        }
+
+        .play-icon::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-left: 18px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 6px;
+        }
+
+        .video-link:hover .play-icon {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Bagian Teks Video */
+        .video-info { 
+            padding: 20px; 
+            text-align: left;
+        }
+        
+        .video-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2a63f0;
+            line-height: 1.4;
+        }
+        
+        .video-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* 7. Bagian AI Tool */
+        .ai-tool-box {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(42, 99, 240, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 100px;
+            border: 1px solid #e0e0e0;
+        }
+
+        @media (min-width: 768px) {
+            .ai-tool-box { flex-direction: row; }
+        }
+
+        .ai-input, .ai-output {
+            padding: 40px;
+            flex: 1;
+        }
+
+        .ai-output {
+            background-color: #f8fbff;
+            border-left: 1px solid #eee;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #2a63f0;
+            outline: none;
+        }
+
+        button {
+            background-color: #2a63f0;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Hasil Output */
+        .result-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #e0e0e0;
+            display: none;
+        }
+
+        .result-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #888;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* --- STYLE SELESAI --- */
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container header-flex">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img src="logo.png.png" alt="Careerly Logo">
+            </a>
+            <!-- Bahasa -->
+            <div class="lang-badge">🌐 IND</div>
+        </div>
+    </header>
+
+    <!-- 2. JUDUL / HERO -->
+    <div class="container hero">
+        <h1>Membangun Personal Branding Profesional</h1>
+        <p>Tingkatkan kredibilitas profil Anda dan raih peluang karier yang lebih baik dengan strategi yang tepat.</p>
+    </div>
+
+    <!-- 3. TIPS STRATEGI -->
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 10px; color: #333;">6 Strategi Utama</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: #666; font-size: 14px;">Panduan praktis untuk meningkatkan visibilitas profil Anda di mata rekruter.</p>
+        
+        <div class="tips-container">
+            <!-- Kartu 1 -->
+            <div class="card">
+                <h3>⭐ Profil LinkedIn Lengkap</h3>
+                <p>Pastikan profil Anda mencapai status "All-Star". Algoritma LinkedIn memprioritaskan profil lengkap untuk muncul dalam pencarian rekruter hingga 40 kali lebih sering.</p>
+            </div>
+            <!-- Kartu 2 -->
+            <div class="card">
+                <h3>📢 Headline Efektif</h3>
+                <p>Hindari hanya menulis status (misal: "Mahasiswa"). Cantumkan keahlian spesifik Anda, contoh: "Digital Marketing Specialist | SEO & Content Strategy".</p>
+            </div>
+            <!-- Kartu 3 -->
+            <div class="card">
+                <h3>📸 Foto Profil Profesional</h3>
+                <p>Gunakan foto dengan pencahayaan yang baik, latar belakang bersih, dan ekspresi wajah yang ramah dan profesional.</p>
+            </div>
+            <!-- Kartu 4 -->
+            <div class="card">
+                <h3>🤝 Membangun Jejaring</h3>
+                <p>Saat terhubung dengan kontak baru, kirimkan pesan personal yang sopan. Sampaikan ketertarikan Anda pada bidang industri mereka.</p>
+            </div>
+            <!-- Kartu 5 -->
+            <div class="card">
+                <h3>📂 Portofolio Karya</h3>
+                <p>Unggah hasil karya, proyek kuliah, atau sertifikasi pada bagian "Featured". Bukti nyata kompetensi lebih meyakinkan daripada sekadar deskripsi.</p>
+            </div>
+            <!-- Kartu 6 -->
+            <div class="card">
+                <h3>💬 Rekomendasi Profesional</h3>
+                <p>Mintalah rekan kerja, atasan, atau dosen untuk memberikan rekomendasi tertulis (Endorsement) pada profil LinkedIn Anda.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. VIDEO YOUTUBE (GAMBAR BERSIH TANPA BAR HITAM) -->
+    <div class="container video-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #333;">Video Pembelajaran</h2>
+        
+        <div class="video-grid">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=yjw_9GNZn54" target="_blank" class="video-link">
+                    <!-- Menggunakan maxresdefault.jpg untuk resolusi tinggi -->
+                    <img src="https://img.youtube.com/vi/yjw_9GNZn54/maxresdefault.jpg" alt="Thumbnail" class="thumbnail-img">
+                    <div class="play-icon"></div>
+                </a>
+                <div class="video-info">
+                    <h4>Dasar Personal Branding</h4>
+                    <p>Langkah awal membangun citra diri yang kuat.</p>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=VyB3Whq00C4" target="_blank" class="video-link">
+                    <!-- Menggunakan maxresdefault.jpg -->
+                    <img src="https://img.youtube.com/vi/VyB3Whq00C4/maxresdefault.jpg" alt="Thumbnail" class="thumbnail-img">
+                    <div class="play-icon"></div>
+                </a>
+                <div class="video-info">
+                    <h4>Optimasi Profil LinkedIn</h4>
+                    <p>Tips agar profil Anda dilirik oleh perusahaan besar.</p>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=jh_dlIye2Ug" target="_blank" class="video-link">
+                    <!-- Menggunakan maxresdefault.jpg -->
+                    <img src="https://img.youtube.com/vi/jh_dlIye2Ug/maxresdefault.jpg" alt="Thumbnail" class="thumbnail-img">
+                    <div class="play-icon"></div>
+                </a>
+                <div class="video-info">
+                    <h4>Etika Networking</h4>
+                    <p>Cara membangun koneksi profesional yang bermakna.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. AI TOOL -->
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 20px; color: #333;">🤖 AI Pembuat Profil Otomatis</h2>
+        
+        <div class="ai-tool-box">
+            <!-- Bagian Kiri: Input -->
+            <div class="ai-input">
+                <p style="color: #666;">Masukkan data diri Anda, dan sistem kami akan menyusun deskripsi profil yang profesional untuk Anda.</p>
+                
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Contoh: Budi Santoso">
+
+                <label>Posisi / Tujuan Karier</label>
+                <input type="text" id="posisi" placeholder="Contoh: Staf Administrasi">
+
+                <label>Keahlian Utama (Pisahkan dengan koma)</label>
+                <input type="text" id="skill" placeholder="Contoh: Microsoft Excel, Manajemen Data, Komunikasi">
+
+                <button onclick="buatProfil()">✨ Buat Profil Sekarang</button>
+            </div>
+
+            <!-- Bagian Kanan: Hasil -->
+            <div class="ai-output">
+                <h3 style="margin-bottom: 20px; color: #333;">Hasil Generasi AI:</h3>
+                
+                <p id="pesan-kosong" style="color: #888; font-size: 14px;">Silakan lengkapi formulir di sebelah kiri untuk melihat hasil.</p>
+
+                <!-- Hasil Headline -->
+                <div class="result-box" id="box-headline">
+                    <span class="result-label">HEADLINE LINKEDIN</span>
+                    <p id="hasil-headline" style="font-weight: 600; font-size: 16px; margin-top: 5px; color: #2a63f0;"></p>
+                </div>
+
+                <!-- Hasil Intro -->
+                <div class="result-box" id="box-intro">
+                    <span class="result-label">RINGKASAN DIRI (ABOUT ME)</span>
+                    <p id="hasil-intro" style="margin-top: 5px; font-size: 14px; text-align: justify;"></p>
+                </div>
+
+                <!-- Hasil Keywords -->
+                <div class="result-box" id="box-tags">
+                    <span class="result-label">KATA KUNCI (SKILLS)</span>
+                    <div id="hasil-tags" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. JAVASCRIPT (LOGIKA) -->
+    <script>
+        function buatProfil() {
+            // 1. Ambil nilai input
+            var namaValue = document.getElementById('nama').value;
+            var posisiValue = document.getElementById('posisi').value;
+            var skillValue = document.getElementById('skill').value;
+
+            // 2. Validasi Input
+            if (namaValue === "" || posisiValue === "" || skillValue === "") {
+                alert("Mohon lengkapi seluruh data terlebih dahulu.");
+                return;
+            }
+
+            // 3. Proses Data (Format Formal)
+            var skillArray = skillValue.split(',');
+            var skillUtama = skillArray[0].trim();
+            
+            // Membuat Headline
+            var headlineJadi = posisiValue + " | Spesialis dalam " + skillUtama + " | Berorientasi pada Hasil & Profesional";
+            
+            // Membuat Intro (Bahasa Baku)
+            var introJadi = "Halo, nama saya " + namaValue + ". Saya adalah seorang " + posisiValue + " profesional dengan keahlian mendalam di bidang " + skillValue + ". Saya memiliki dedikasi tinggi untuk memberikan solusi terbaik, efisiensi kerja, dan siap berkontribusi secara positif dalam lingkungan kerja yang dinamis.";
+
+            // Membuat Tags
+            var tagsHTML = "";
+            for (var i = 0; i < skillArray.length; i++) {
+                tagsHTML += '<span class="tag">#' + skillArray[i].trim() + '</span>';
+            }
+            tagsHTML += '<span class="tag">#OpenToWork</span>';
+            tagsHTML += '<span class="tag">#Professional</span>';
+
+            // 4. Tampilkan Hasil
+            document.getElementById('hasil-headline').innerText = headlineJadi;
+            document.getElementById('hasil-intro').innerText = introJadi;
+            document.getElementById('hasil-tags').innerHTML = tagsHTML;
+
+            // 5. Ubah Tampilan (Munculkan Hasil)
+            document.getElementById('pesan-kosong').style.display = 'none';
+            document.getElementById('box-headline').style.display = 'block';
+            document.getElementById('box-intro').style.display = 'block';
+            document.getElementById('box-tags').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

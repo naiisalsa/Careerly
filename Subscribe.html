@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - Careerly Premium</title>
+    
+    <!-- Memuat Font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            /* Meniru background terbagi dua */
+            background: linear-gradient(120deg, #f7f8fc 50%, #eef2f9 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        /* Wrapper untuk dua kolom */
+        .subscribe-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-top: 80px;
+        }
+
+        /* --- Kotak Kiri (Info Premium) --- */
+        .premium-card {
+            /* Gradien biru cerah yang sesuai dengan screenshot terbaru */
+            background: linear-gradient(160deg, #0072ff, #00c6ff); 
+            color: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            flex-basis: 40%;
+            box-shadow: 0 15px 40px rgba(0, 114, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .premium-card:hover {
+            transform: translateY(-5px);
+        }
+        .premium-card h1 {
+            font-size: 28px; /* Sedikit lebih besar */
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .premium-card .price {
+            font-size: 52px;
+            font-weight: 700;
+            margin: 15px 0 5px 0;
+        }
+        .premium-card .price-label {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            display: block;
+            margin-bottom: 25px;
+        }
+        .premium-card .get-premium-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background-color: #fff; 
+            color: #0072ff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .premium-card .get-premium-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.6);
+        }
+        .premium-card .features-list {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            margin-top: 30px;
+        }
+        .premium-card .features-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+        /* Menggunakan simbol Unicode sebagai pengganti SVG checklist */
+        .premium-card .features-list li::before {
+            content: '✓'; 
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* --- Kotak Kanan (Form Pembayaran) --- */
+        .payment-form {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            flex-basis: 60%;
+        }
+        .payment-form h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1f2937;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            position: relative; /* Untuk penempatan ikon di input card */
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: none; 
+            background-color: #f0f1f5; /* Warna latar belakang input */
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s ease;
+            color: #1f2937;
+        }
+        .input-group input::placeholder {
+            color: #a0a0a0;
+        }
+        .input-group input:focus {
+            outline: none;
+            background-color: #e5e5e5;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row .input-group {
+            flex: 1;
+        }
+        
+        /* Gaya khusus untuk input Card Number */
+        .card-number-input input {
+            padding-right: 170px; /* Menyediakan ruang untuk ikon */
+        }
+        .card-icons {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            pointer-events: none; /* Agar tidak menghalangi klik input */
+            gap: 8px;
+        }
+        /* Styling untuk gambar ikon kartu */
+        .card-icons img {
+            height: 15px; /* Tinggi seragam untuk kartu */
+            border-radius: 3px;
+            object-fit: contain;
+        }
+
+        /* E-Money Group */
+        .e-money-group {
+            background-color: #f0f1f5;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .e-money-group span.label {
+            color: #777;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .e-money-icons {
+            display: flex;
+            gap: 10px;
+        }
+        /* Styling untuk gambar ikon e-money */
+        .e-money-icons img {
+            height: 20px; /* Tinggi seragam untuk e-money */
+            object-fit: contain;
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .subscribe-wrapper { flex-direction: column; }
+            .logo { 
+                position: static; 
+                text-align: left; 
+                margin-bottom: 30px; 
+            }
+            body { align-items: flex-start; }
+            .premium-card, .payment-form { flex-basis: 100%; }
+            .card-number-input input { padding-right: 15px; } /* Atur ulang padding */
+            .card-icons { position: static; transform: none; margin-top: 10px; justify-content: flex-end; }
+        }
+        @media (max-width: 600px) {
+             .form-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+        <div class="subscribe-wrapper">
+            <div class="premium-card">
+                <h1>Subscribe to Careerly Premium</h1>
+                <p class="price">Rp 30.000,00</p>
+                <span class="price-label">per month</span>
+                <button class="get-premium-btn">Get Premium</button>
+                <ul class="features-list">
+                    <li>Career Resources Library</li>
+                    <li>Advanced Customization</li>
+                    <li>Unlimited Downloads & Formats</li>
+                    <li>Exclusive ATS-Optimized Templates</li>
+                </ul>
+            </div>
+
+            <div class="payment-form">
+                <h2>Contact Information</h2>
+                <form>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Masukkan email Anda">
+                    </div>
+                    
+                    <h2 style="margin-top: 30px;">Payment Method</h2>
+                    
+                    <!-- Card Number Group with Icons (Menggunakan Gambar Placeholder) -->
+                    <div class="input-group card-number-input">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="•••• •••• •••• ••••">
+                        <div class="card-icons">
+                            <!-- Placeholder VISA -->
+                            <img src="https://placehold.co/40x15/1565C0/ffffff?text=VISA" alt="Visa Logo" onerror="this.style.display='none';">
+                            <!-- Placeholder BCA -->
+                            <img src="https://placehold.co/40x15/D32F2F/ffffff?text=BCA" alt="BCA Logo" onerror="this.style.display='none';">
+                            <!-- Placeholder Mandiri -->
+                            <img src="https://placehold.co/45x15/0D47A1/ffffff?text=Mandiri" alt="Mandiri Logo" onerror="this.style.display='none';">
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+                        <div class="input-group">
+                             <label for="expiry-date">Expiration Date</label>
+                             <input type="text" id="expiry-date" placeholder="MM/YY">
+                        </div>
+                        <div class="input-group">
+                             <label for="security-code">Security Code</label>
+                             <input type="text" id="security-code" placeholder="CVV">
+                        </div>
+                    </div>
+
+                    <!-- E-Money Group (Menggunakan Gambar Placeholder) -->
+                    <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #1f2937; margin-top: 30px;">E-Money</h4>
+                    <div class="e-money-group">
+                        <span class="label">Pilih E-Wallet Anda</span>
+                        <div class="e-money-icons">
+                            <!-- Placeholder Gopay -->
+                            <img src="https://placehold.co/45x20/00AA13/ffffff?text=Gopay" alt="Gopay Logo" onerror="this.style.display='none';">
+                            <!-- Placeholder ShopeePay -->
+                            <img src="https://placehold.co/55x20/F05525/ffffff?text=ShopeePay" alt="ShopeePay Logo" onerror="this.style.display='none';">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

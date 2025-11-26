@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS untuk Halaman Sign Up */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            /* Efek gradasi diagonal seperti di desain */
+            background: linear-gradient(120deg, #f7f8fc 50%, #eef2f9 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        .logo img {
+            height: 55px;
+        }
+
+        /* --- Kotak Form Pendaftaran --- */
+        .signup-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 420px;
+            margin: auto; /* Pusatkan kotak di tengah */
+            text-align: center;
+        }
+
+        .signup-container h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .signup-container .login-link {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .signup-container .login-link a {
+            color: #2a63f0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: #f0f1f5;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #0d59f2, #24cff4);
+            margin-top: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive untuk HP */
+        @media (max-width: 576px) {
+            body { background: #fff; align-items: flex-start; }
+            .logo { position: static; margin-bottom: 30px; text-align: center;}
+            .signup-container { box-shadow: none; padding: 10px;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <a href="index.html" class="logo">
+            <img src="logo.png.png" alt="Careerly Logo">
+        </a>
+
+        <div class="signup-container">
+            <h1>Create New Account</h1>
+            <p class="login-link">Already Registered? <a href="Login.html">Log in here.</a></p>
+
+            <form>
+                <div class="input-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="">
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="">
+                </div>
+                <button type="submit" class="signup-btn">SIGN UP</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

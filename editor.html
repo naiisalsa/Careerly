@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor CV Profesional - Careerly</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary: #2a63f0;
+            --primary-dark: #1d4ed8;
+            --bg-editor: #ffffff;
+            --bg-preview: #525659;
+            --border: #e5e7eb;
+            --text: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-preview);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Mencegah scroll ganda */
+        }
+
+        /* --- NAVBAR (Compact untuk Editor) --- */
+        .editor-nav {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 20px; }
+        
+        .logo-editor img { height: 30px; }
+        
+        .back-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--primary); }
+
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+
+        .template-badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-print:hover { background: var(--primary-dark); }
+
+        /* --- WORKSPACE LAYOUT --- */
+        .workspace {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px); /* Tinggi layar dikurangi navbar */
+        }
+
+        /* --- LEFT PANEL (EDITOR) --- */
+        .editor-panel {
+            width: 400px;
+            background: var(--bg-editor);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            overflow-y: auto; /* Scroll di dalam panel */
+        }
+
+        .editor-content { padding: 30px; }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title i { color: var(--primary); }
+
+        .form-group { margin-bottom: 20px; }
+        
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #f9fafb;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(42, 99, 240, 0.1);
+        }
+
+        .form-textarea { resize: vertical; min-height: 100px; }
+
+        /* --- RIGHT PANEL (PREVIEW) --- */
+        .preview-panel {
+            flex: 1;
+            background: var(--bg-preview);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto; /* Scroll jika kertas panjang */
+            position: relative;
+        }
+
+        .a4-paper {
+            width: 210mm;
+            min-height: 297mm; /* A4 Standard */
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            /* Responsive scaling handled via JS or simple transform */
+            transform-origin: top center;
+            color: #333;
+            overflow: hidden; /* Mencegah konten tumpah */
+        }
+
+        /* --- TEMPLATE STYLES (Disalin & Dirapikan) --- */
+        
+        /* 1. Basic */
+        .template-basic { padding: 40px 50px; font-family: 'Merriweather', serif; }
+        .template-basic .header { border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+        .template-basic h1 { font-size: 32px; text-transform: uppercase; color: #111; margin-bottom: 5px; }
+        .template-basic .info { font-size: 14px; color: #555; font-family: 'Arial', sans-serif; }
+        .template-basic h3 { font-size: 16px; text-transform: uppercase; margin-top: 25px; margin-bottom: 10px; font-family: 'Arial', sans-serif; font-weight: 700; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .template-basic p { font-size: 13px; line-height: 1.6; margin-bottom: 10px; color: #333; }
+
+        /* 2. Modern */
+        .template-modern { font-family: 'Roboto', sans-serif; display: flex; flex-direction: column; }
+        .template-modern .header { background: #0f766e; color: white; padding: 40px; text-align: center; }
+        .template-modern h1 { margin: 0; font-size: 36px; letter-spacing: 1px; }
+        .template-modern .role { font-size: 16px; opacity: 0.9; text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; margin-bottom: 15px; }
+        .template-modern .info { font-size: 13px; opacity: 0.8; }
+        .template-modern .body { padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .template-modern h3 { color: #0f766e; border-bottom: 2px solid #0f766e; padding-bottom: 5px; margin-bottom: 15px; text-transform: uppercase; font-size: 16px; font-weight: 700; }
+        .template-modern p { font-size: 13px; line-height: 1.6; color: #444; margin-bottom: 15px; text-align: justify; }
+
+        /* 3. Creative */
+        .template-creative { display: flex; font-family: 'Poppins', sans-serif; height: 100%; min-height: 297mm; }
+        .template-creative .sidebar { width: 35%; background: #1e293b; color: white; padding: 30px; }
+        .template-creative .main { width: 65%; padding: 40px; }
+        .template-creative h1 { font-size: 32px; line-height: 1.1; margin-bottom: 5px; }
+        .template-creative .role { color: #94a3b8; text-transform: uppercase; font-size: 14px; margin-bottom: 40px; letter-spacing: 1px; }
+        .template-creative .side-title { font-size: 14px; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid #475569; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px; color: #e2e8f0; }
+        .template-creative .side-text { font-size: 13px; color: #cbd5e1; margin-bottom: 8px; display: block; }
+        .template-creative h3 { color: #1e293b; font-size: 20px; font-weight: 700; margin-top: 0; margin-bottom: 20px; padding-left: 15px; border-left: 4px solid #3b82f6; }
+        .template-creative p { font-size: 14px; line-height: 1.7; color: #334155; margin-bottom: 20px; }
+
+        /* 4. Premium */
+        .template-premium { font-family: 'Poppins', sans-serif; }
+        .template-premium .header { background: #172554; padding: 50px; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .template-premium h1 { font-size: 38px; margin: 0; font-weight: 700; }
+        .template-premium .role { color: #facc15; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; margin-top: 5px; }
+        .template-premium .contact { text-align: right; font-size: 12px; opacity: 0.9; line-height: 1.6; }
+        .template-premium .content { padding: 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+        .template-premium h3 { color: #172554; font-size: 16px; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid #facc15; display: inline-block; padding-bottom: 5px; margin-bottom: 15px; }
+        .template-premium p { font-size: 13px; color: #475569; line-height: 1.7; margin-bottom: 15px; }
+
+        /* 5. Simple */
+        .template-simple { padding: 60px; font-family: 'Poppins', sans-serif; text-align: center; }
+        .template-simple h1 { font-weight: 300; font-size: 42px; letter-spacing: 2px; color: #111; margin-bottom: 10px; }
+        .template-simple .role { text-transform: uppercase; font-size: 14px; color: #888; letter-spacing: 3px; margin-bottom: 30px; }
+        .template-simple .divider { width: 40px; height: 2px; background: #111; margin: 0 auto 30px; }
+        .template-simple .info { font-size: 13px; color: #555; margin-bottom: 50px; }
+        .template-simple .body { text-align: left; max-width: 80%; margin: 0 auto; }
+        .template-simple h3 { text-align: center; text-transform: uppercase; font-size: 14px; letter-spacing: 2px; margin-top: 40px; margin-bottom: 20px; font-weight: 600; color: #111; }
+        .template-simple p { font-size: 13px; line-height: 1.8; color: #444; text-align: center; margin-bottom: 15px; }
+
+        /* --- PRINT STYLE (Agar saat diprint rapi) --- */
+        @media print {
+            body * { visibility: hidden; } /* Sembunyikan semua */
+            .editor-nav, .editor-panel { display: none; } /* Hilangkan panel editor */
+            .preview-panel { background: white; padding: 0; margin: 0; overflow: visible; }
+            .a4-paper, .a4-paper * { 
+                visibility: visible; /* Tampilkan hanya kertas */
+            }
+            .a4-paper {
+                position: absolute;
+                left: 0;
+                top: 0;
+                transform: none !important; /* Hilangkan zoom saat print */
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 900px) {
+            .workspace { flex-direction: column; height: auto; }
+            .editor-panel { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 50vh; }
+            .preview-panel { padding: 20px; }
+            .a4-paper { transform: scale(0.6); transform-origin: top center; margin-bottom: -300px; } /* Zoom out di HP */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR ATAS -->
+    <nav class="editor-nav">
+        <div class="nav-left">
+            <a href="index.html" class="logo-editor">
+                <img src="logo.png.png" alt="Careerly Logo">
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-chevron-left"></i> Pilih Template
+            </a>
+        </div>
+        <div class="nav-right">
+            <span id="template-badge" class="template-badge">Basic Template</span>
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-download"></i> Download PDF
+            </button>
+        </div>
+    </nav>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+        
+        <!-- PANEL KIRI: FORM INPUT -->
+        <div class="editor-panel">
+            <div class="editor-content">
+                
+                <!-- Bagian Personal -->
+                <div class="section-title">
+                    <i class="fas fa-user-circle"></i> Informasi Pribadi
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" id="inp-name" class="form-input" value="Alex Pratama" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Posisi / Jabatan</label>
+                    <input type="text" id="inp-role" class="form-input" value="Graphic Designer" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="text" id="inp-email" class="form-input" value="alex@email.com" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nomor HP</label>
+                    <input type="text" id="inp-phone" class="form-input" value="+62 812 9988 7766" oninput="updateCV()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Domisili</label>
+                    <input type="text" id="inp-city" class="form-input" value="Bandung, Indonesia" oninput="updateCV()">
+                </div>
+
+                <!-- Bagian Profile -->
+                <div class="section-title" style="margin-top: 20px;">
+                    <i class="fas fa-align-left"></i> Deskripsi Diri
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tentang Saya</label>
+                    <textarea id="inp-about" class="form-textarea" oninput="updateCV()">Seorang desainer grafis kreatif dengan pengalaman 3 tahun dalam branding dan desain digital. Mampu bekerja cepat dan berorientasi pada detail untuk menciptakan solusi visual yang efektif.</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PANEL KANAN: PREVIEW -->
+        <div class="preview-panel">
+            <!-- KERTAS A4 -->
+            <div id="cv-paper" class="a4-paper">
+                <!-- Template akan dirender di sini oleh JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Ambil Parameter Template
+        const params = new URLSearchParams(window.location.search);
+        const tipe = params.get('tipe') || 'basic';
+        
+        const paper = document.getElementById('cv-paper');
+        const badge = document.getElementById('template-badge');
+
+        // 2. Data Awal (State)
+        let data = {
+            name: "Alex Pratama",
+            role: "Graphic Designer",
+            email: "alex@email.com",
+            phone: "+62 812 9988 7766",
+            city: "Bandung, Indonesia",
+            about: "Seorang desainer grafis kreatif dengan pengalaman 3 tahun dalam branding dan desain digital. Mampu bekerja cepat dan berorientasi pada detail untuk menciptakan solusi visual yang efektif."
+        };
+
+        // 3. Fungsi Render Template
+        function renderTemplate() {
+            
+            // Update Badge
+            badge.innerText = tipe.charAt(0).toUpperCase() + tipe.slice(1) + " Template";
+
+            // --- LOGIKA RENDER HTML BERDASARKAN TIPE ---
+            
+            if (tipe === 'basic') {
+                paper.className = "a4-paper template-basic";
+                paper.innerHTML = `
+                    <div class="header">
+                        <h1>${data.name}</h1>
+                        <div class="info">${data.role} | ${data.email} | ${data.phone}</div>
+                    </div>
+                    <h3>Profile</h3>
+                    <p>${data.about}</p>
+                    <h3>Work Experience</h3>
+                    <p><strong>Senior Designer - Creative Agency (2020-Present)</strong><br>Memimpin tim desain untuk klien internasional dan mengembangkan strategi visual branding.</p>
+                    <p><strong>Junior Designer - Startup Lokal (2018-2020)</strong><br>Membuat aset media sosial dan antarmuka website yang user-friendly.</p>
+                    <h3>Education</h3>
+                    <p><strong>DKV ITB</strong> - Sarjana Seni (2014-2018)</p>
+                `;
+            } 
+            else if (tipe === 'modern') {
+                paper.className = "a4-paper template-modern";
+                paper.innerHTML = `
+                    <div class="header">
+                        <h1>${data.name}</h1>
+                        <div class="role">${data.role}</div>
+                        <div class="info">${data.email} &bull; ${data.city}</div>
+                    </div>
+                    <div class="body">
+                        <div>
+                            <h3>About Me</h3>
+                            <p>${data.about}</p>
+                            <h3>Experience</h3>
+                            <p><strong>Art Director</strong> (2022-Now)<br>Studio Kreatif Jakarta.<br>Mengelola proyek visual berskala besar.</p>
+                        </div>
+                        <div>
+                            <h3>Skills</h3>
+                            <p>Adobe Photoshop, Illustrator, Figma, UI/UX Design, Branding Strategy.</p>
+                            <h3>Education</h3>
+                            <p><strong>Universitas Telkom</strong><br>Desain Komunikasi Visual (2018)</p>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (tipe === 'creative') {
+                paper.className = "a4-paper template-creative";
+                paper.innerHTML = `
+                    <div class="sidebar">
+                        <h1>${data.name}</h1>
+                        <div class="role">${data.role}</div>
+                        
+                        <div class="side-title">Contact</div>
+                        <span class="side-text">${data.phone}</span>
+                        <span class="side-text">${data.email}</span>
+                        <span class="side-text">${data.city}</span>
+
+                        <div class="side-title">Skills</div>
+                        <span class="side-text">Photoshop</span>
+                        <span class="side-text">Illustrator</span>
+                        <span class="side-text">After Effects</span>
+                    </div>
+                    <div class="main">
+                        <h3>My Profile</h3>
+                        <p>${data.about}</p>
+                        <h3>Work History</h3>
+                        <p><strong>Freelance Illustrator</strong> (2019 - Present)<br>Working with 50+ clients globally on various creative projects.</p>
+                        <p><strong>Graphic Intern</strong> (2018)<br>Magang di Advertising Agency terkemuka, membantu pembuatan materi promosi.</p>
+                    </div>
+                `;
+            }
+            else if (tipe === 'premium') {
+                paper.className = "a4-paper template-premium";
+                paper.innerHTML = `
+                    <div class="header">
+                        <div>
+                            <h1>${data.name}</h1>
+                            <div class="role">${data.role}</div>
+                        </div>
+                        <div class="contact">
+                            <div>${data.email}</div>
+                            <div>${data.phone}</div>
+                            <div>${data.city}</div>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div>
+                            <h3>Executive Summary</h3>
+                            <p>${data.about}</p>
+                            <h3>Professional Experience</h3>
+                            <p><strong>Head of Design at Tech Corp</strong><br>2021 - Present<br>Managing design systems and optimizing team workflows for better efficiency.</p>
+                        </div>
+                        <div>
+                            <h3>Core Skills</h3>
+                            <p>Leadership, Agile, Scrum, Figma, Adobe CC.</p>
+                            <h3>Education</h3>
+                            <p><strong>Master of Arts</strong><br>Binus University (2020)</p>
+                        </div>
+                    </div>
+                `;
+            }
+            else { // Default Simple
+                paper.className = "a4-paper template-simple";
+                paper.innerHTML = `
+                    <h1>${data.name}</h1>
+                    <div class="role">${data.role}</div>
+                    <div class="divider"></div>
+                    <div class="info">${data.email} | ${data.phone} | ${data.city}</div>
+                    
+                    <h3>Professional Summary</h3>
+                    <p>${data.about}</p>
+                    
+                    <h3>Experience</h3>
+                    <p><strong>Marketing Staff</strong> - Retail Indo (2020-2022)</p>
+                    <p>Berhasil meningkatkan penjualan toko sebesar 20% melalui strategi pemasaran digital yang efektif.</p>
+                `;
+            }
+        }
+
+        // 4. Fungsi Update Data Real-time
+        function updateCV() {
+            data.name = document.getElementById('inp-name').value;
+            data.role = document.getElementById('inp-role').value;
+            data.email = document.getElementById('inp-email').value;
+            data.phone = document.getElementById('inp-phone').value;
+            data.city = document.getElementById('inp-city').value;
+            data.about = document.getElementById('inp-about').value;
+            
+            renderTemplate();
+        }
+
+        // Jalankan render pertama kali
+        renderTemplate();
+
+        // Auto Zoom Fit (Optional - Agar kertas pas di layar kecil)
+        function autoFit() {
+            if(window.innerWidth < 1200) {
+                const scale = (document.querySelector('.preview-panel').offsetWidth - 40) / 794; // 794px approx A4 width
+                if (scale < 1) {
+                    paper.style.transform = `scale(${scale})`;
+                    paper.style.marginBottom = `-${(1-scale)*1123}px`; // Compensate height
+                }
+            } else {
+                paper.style.transform = 'scale(0.85)'; // Default zoom desktop
+                paper.style.marginBottom = '0';
+            }
+        }
+        
+        window.addEventListener('resize', autoFit);
+        autoFit(); // Initial Call
+
+    </script>
+</body>
+</html>

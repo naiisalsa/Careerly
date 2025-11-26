@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Template - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Lengkap untuk Halaman Select Template */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            background: linear-gradient(120deg, #f7f8fc 60%, #eef2f9 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 0;
+            overflow-x: hidden; /* Mencegah scroll samping */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 60px;
+        }
+        
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 24px;
+            color: #2a63f0;
+        }
+        
+        /* Style untuk gambar logo */
+        .logo img {
+            height: 45px; /* Sesuaikan tinggi logo di sini */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .lang-selector { 
+            font-weight: 600; 
+            cursor: pointer; 
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        
+        .lang-selector:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* Konten Utama */
+        .main-content {
+            text-align: center;
+            width: 100%;
+        }
+        .main-content h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .progress-bar .step {
+            width: 80px;
+            height: 6px;
+            background-color: #e0e6f1;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+        .progress-bar .step.active {
+            background-color: #2a63f0;
+        }
+        .main-content .subtitle {
+            color: #64748b;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        /* Slider Template */
+        .template-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-top: 20px;
+        }
+        
+        .slider-track {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            left: 0; 
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .template-item {
+            flex: 0 0 300px;
+            margin: 0 15px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        /* Efek Active (Untuk yang di tengah) */
+        .template-item.active-slide {
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(42, 99, 240, 0.15);
+        }
+
+        .template-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .template-item.active-slide:hover {
+            transform: scale(1.12);
+        }
+        
+        .template-item img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover; /* Membuat gambar memenuhi kotak (background effect) */
+            border-radius: 12px;
+            display: block;
+        }
+        
+        .template-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+            letter-spacing: 0.5px;
+        }
+        .template-item.premium .template-label {
+            background-color: #facc15;
+            color: #000;
+        }
+        .premium-crown {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px !important; 
+            height: 24px !important;
+            z-index: 5;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Overlay Tombol Select */
+        .select-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(42, 99, 240, 0.85);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 6;
+        }
+        .template-item:hover .select-overlay {
+            opacity: 1;
+        }
+        .select-btn {
+            background-color: #fff;
+            color: #2a63f0;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .select-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tombol Navigasi Slider */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .slider-arrow:hover {
+            background-color: #2a63f0;
+            border-color: #2a63f0;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .slider-arrow:hover svg { stroke: #fff; }
+        
+        .slider-arrow.prev { left: 20px; }
+        .slider-arrow.next { right: 20px; }
+        .slider-arrow svg { stroke: #1e293b; transition: stroke 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content h1 { font-size: 32px; }
+            .template-item { flex: 0 0 260px; }
+            .template-item img { height: 360px; }
+            .slider-arrow { width: 44px; height: 44px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="page-header">
+            <a href="#" class="logo">
+                <img src="logo.png.png" alt="Careerly Logo">
+            </a>
+            <div class="lang-selector">🌐 IND</div>
+        </header>
+
+        <main class="main-content">
+            <h1>Select Your Template</h1>
+            <div class="progress-bar">
+                <div class="step active"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+            </div>
+            <p class="subtitle">To get started, select a resume template below.</p>
+
+            <div class="template-slider">
+                <!-- Tombol Navigasi -->
+                <button class="slider-arrow prev" aria-label="Previous Slide">
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="slider-arrow next" aria-label="Next Slide">
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <div class="slider-track">
+                    <div class="template-item">
+                        <div class="template-label">Basic</div>
+                        <img src="Basic Template.png" alt="Basic Resume Template">
+                        <div class="select-overlay">
+                            <a href="editor.html?tipe=basic" class="select-btn">Select</a>
+                        </div>
+                    </div>
+
+                    <!-- Template 2: Creative -->
+                    <div class="template-item">
+                        <div class="template-label">Creative</div>
+                        <img src="Creative Template.png" alt="Creative Resume Template">
+                        <div class="select-overlay">
+                            <a href="editor.html?tipe=creative" class="select-btn">Select</a>
+                        </div>
+                    </div>
+
+                    <!-- Template 3: PREMIUM -->
+                    <div class="template-item premium">
+                        <div class="template-label">Premium</div>
+                        <img src="Premium Template.png" alt="Premium Resume Template">
+                        <!-- Crown Icon -->
+                        <img src="https://cdn-icons-png.flaticon.com/512/6941/6941697.png" alt="Crown Icon" class="premium-crown">
+                        <div class="select-overlay">
+                            <a href="editor.html?tipe=premium" class="select-btn">Select</a>
+                        </div>
+                    </div>
+
+                    <!-- Template 4: Modern -->
+                    <div class="template-item">
+                        <div class="template-label">Modern</div>
+                        <img src="Modern Template.png" alt="Modern Resume Template">
+                        <div class="select-overlay">
+                            <a href="editor.html?tipe=modern" class="select-btn">Select</a>
+                        </div>
+                    </div>
+
+                    <!-- Template 5: Simple -->
+                    <div class="template-item">
+                        <div class="template-label">Simple</div>
+                        <img src="Simple Template.png" alt="Simple Resume Template">
+                        <div class="select-overlay">
+                            <a href="editor.html?tipe=simple" class="select-btn">Select</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.querySelector('.slider-track');
+            const container = document.querySelector('.template-slider');
+            const items = Array.from(document.querySelectorAll('.template-item'));
+            const nextButton = document.querySelector('.slider-arrow.next');
+            const prevButton = document.querySelector('.slider-arrow.prev');
+
+            // Safety check
+            if (items.length === 0) return;
+            
+            // Perhitungan lebar item + margin (margin left 15 + right 15 = 30)
+            const itemWidth = items[0].getBoundingClientRect().width + 30; 
+            
+            // Kita mulai dari index 2 (Premium) supaya pas di tengah saat load
+            let currentIndex = 2;
+
+            const updateSlidePosition = () => {
+                const containerWidth = container.offsetWidth;
+                
+                // Rumus Matematika Centering:
+                // (Lebar Container / 2) - (Lebar Item / 2) - (Posisi Item Saat Ini * Lebar Item)
+                const centerOffset = (containerWidth / 2) - (itemWidth / 2);
+                const newPosition = centerOffset - (currentIndex * itemWidth);
+                
+                track.style.transform = `translateX(${newPosition}px)`;
+
+                // Update kelas active untuk efek visual
+                items.forEach((item, index) => {
+                    if (index === currentIndex) {
+                        item.classList.add('active-slide');
+                    } else {
+                        item.classList.remove('active-slide');
+                    }
+                });
+
+                // Update state tombol arrow
+                prevButton.style.opacity = currentIndex === 0 ? '0.5' : '1';
+                prevButton.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+                
+                nextButton.style.opacity = currentIndex === items.length - 1 ? '0.5' : '1';
+                nextButton.style.pointerEvents = currentIndex === items.length - 1 ? 'none' : 'auto';
+            };
+
+            nextButton.addEventListener('click', () => {
+                if (currentIndex < items.length - 1) { 
+                    currentIndex++;
+                    updateSlidePosition();
+                }
+            });
+
+            prevButton.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlidePosition();
+                }
+            });
+
+            // Update posisi saat layar diresize biar tetap di tengah
+            window.addEventListener('resize', () => {
+                updateSlidePosition();
+            });
+
+            // Jalankan initial render
+            updateSlidePosition();
+            
+            // Fitur Tambahan: Klik pada item samping untuk menggeser
+            items.forEach((item, index) => {
+                item.addEventListener('click', (e) => {
+                    // Cek jika yang diklik bukan tombol select
+                    if (!e.target.closest('.select-btn')) {
+                        if (currentIndex !== index) {
+                            currentIndex = index;
+                            updateSlidePosition();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Resume - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Lengkap untuk Halaman Create Resume */
+        :root {
+            --primary-blue: #2a63f0;
+            --cyan: #22d3ee;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            background: linear-gradient(120deg, #f7f8fc 50%, #eef2f9 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px;
+        }
+
+        /* Header (Logo & Language) */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .logo img {
+            height: 55px;
+        }
+        .lang-selector {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Konten Utama */
+        .content-wrapper {
+            text-align: center;
+        }
+        .content-wrapper h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        /* Pilihan Kartu */
+        .options-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .option-card {
+            background-color: var(--cyan);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 280px;
+            text-decoration: none;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .option-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+        .option-card img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
+        .option-card p {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .arrow-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #facc15;
+            z-index: 2;
+        }
+        .arrow-icon svg {
+            width: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .options-grid { flex-direction: column; align-items: center; }
+            .page-header { margin-bottom: 40px; flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="page-header">
+            <a href="index.html" class="logo">
+                <img src="logo.png.png" alt="Careerly Logo">
+            </a>
+            <div class="lang-selector">
+                <span>🌐</span> IND
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <h1>How would you like to create your resume?</h1>
+            <div class="options-grid">
+                <a href="Select Template.html" class="option-card">
+                    <div class="arrow-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+                    <img src="new resume.png" alt="Create new resume icon">
+                    <p>Create a new resume</p>
+                </a>
+                
+                <a href="Upload Resume.html" class="option-card">
+                    <div class="arrow-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+                    <img src="have resume.png" alt="Upload resume icon">
+                    <p>I already have a resume</p>
+                </a>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biaya & Paket - Careerly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+        --primary-blue: #2a63f0;
+        --light-bg: #f7f8fc;
+        --dark-gray: #1f2937;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: #333; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .navbar { background-color: #fff; padding: 20px 0; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; width: 100%; z-index: 100; }
+    .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { text-decoration: none; margin-left: -15px; }
+    .logo img { height: 55px; }
+    .nav-links ul { list-style: none; display: flex; gap: 40px; }
+    .nav-links a { text-decoration: none; color: #555; font-weight: 600; }
+
+    .pricing-page { padding: 60px 0; }
+    .pricing-header { text-align: center; margin-bottom: 50px; }
+    .pricing-header h1 { font-size: 42px; margin-bottom: 10px; }
+    .pricing-header p { color: #777; max-width: 600px; margin: auto; }
+
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    /* --- PERUBAHAN DIMULAI DARI SINI --- */
+    
+    .pricing-card {
+        background-color: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        border: 2px solid #eef2f9;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Tambahkan transisi halus */
+    }
+
+    /* Efek hover untuk SEMUA kartu */
+    .pricing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    /* Kartu premium (tanpa efek pembesaran default) */
+    .pricing-card.premium {
+        border-color: var(--primary-blue); /* Border biru tetap ada sebagai penanda */
+        position: relative;
+        /* Hapus 'transform: scale(1.05);' dari sini */
+    }
+    
+    /* Badge "Paling Populer" */
+    .premium-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary-blue);
+        color: #fff;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    /* --- SELESAI PERUBAHAN --- */
+
+    .pricing-card h2 { font-size: 24px; margin-bottom: 10px; }
+    .pricing-card .price { font-size: 48px; font-weight: 700; margin-bottom: 5px; }
+    .pricing-card .price span { font-size: 16px; font-weight: 400; color: #777; }
+    .pricing-card .description { color: #777; margin-bottom: 30px; }
+    
+    .features-list { list-style: none; margin-bottom: 30px; text-align: left; }
+    .features-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .features-list li svg { width: 20px; stroke: #22c55e; flex-shrink: 0; }
+    .features-list li.disabled svg { stroke: #9ca3af; }
+    .features-list li.disabled { color: #9ca3af; text-decoration: line-through; }
+    
+    .select-btn { display: block; width: 100%; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; }
+    .select-btn.basic { background-color: #eef2f9; color: #333; }
+    .select-btn.premium { background: linear-gradient(90deg, #00c6ff, #0072ff); color: #fff; }
+
+    @media (max-width: 992px) {
+        .pricing-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+    }
+</style>
+</head>
+<body>
+    <header class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="logo.png.png" alt="Careerly Logo">
+        </a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="Tentang Kami.html">Tentang Kami</a></li>
+                <li><a href="Cara Kerja.html">Cara Kerja</a></li>
+                <li><a href="Ketentuan.html">Ketentuan</a></li>
+                <li><a href="Privasi.html">Privasi</a></li>
+                <li><a href="FAQ.html">FAQ</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <main class="pricing-page">
+        <div class="container">
+            <div class="pricing-header">
+                <h1>Paket yang Tepat Untuk Anda</h1>
+                <p>Pilih paket yang sesuai dengan kebutuhan Anda. Mulai secara gratis atau buka semua fitur premium untuk memaksimalkan peluang karier Anda.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h2>Basic</h2>
+                    <p class="price">Gratis</p>
+                    <p class="description">Untuk memulai perjalanan karier Anda.</p>
+                    <ul class="features-list">
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>1 CV & Surat Lamaran</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Akses ke Template Basic</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Unduh PDF dengan Watermark</li>
+                        <li class="disabled"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>Semua Template Premium</li>
+                        <li class="disabled"><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>Kustomisasi Tanpa Batas</li>
+                    </ul>
+                    <a href="signup.html" class="select-btn basic">Mulai Gratis</a>
+                </div>
+
+                <div class="pricing-card premium">
+                    <div class="premium-badge">Paling Populer</div>
+                    <h2>Premium</h2>
+                    <p class="price">Rp 30.000 <span>/ bulan</span></p>
+                    <p class="description">Buka semua fitur dan maksimalkan peluangmu.</p>
+                    <ul class="features-list">
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>CV & Surat Lamaran Tak Terbatas</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Akses Semua Template Premium</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Unduh PDF Tanpa Watermark</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Kustomisasi Lanjutan</li>
+                        <li><svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>Analisis Konten oleh AI</li>
+                    </ul>
+                    <a href="subscribe.html" class="select-btn premium">Pilih Premium</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

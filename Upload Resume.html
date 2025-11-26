@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Menggunakan style dasar yang sama agar konsisten */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            background: linear-gradient(120deg, #f7f8fc 60%, #eef2f9 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 0;
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        /* Header (Konsisten) */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+        
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .lang-selector { 
+            font-weight: 600; 
+            cursor: pointer; 
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        .lang-selector:hover { background: rgba(0,0,0,0.05); }
+
+        /* Main Content */
+        .main-content {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: height 0.3s ease;
+        }
+
+        .main-content h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 40px 20px;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #2a63f0;
+            background-color: #eff6ff;
+        }
+
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            fill: #64748b;
+            transition: fill 0.3s;
+        }
+
+        .upload-area:hover .upload-icon {
+            fill: #2a63f0;
+        }
+
+        .upload-text {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .upload-subtext {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .btn-browse {
+            background-color: #2a63f0;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(42, 99, 240, 0.2);
+        }
+
+        .btn-browse:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(42, 99, 240, 0.3);
+            background-color: #1d4ed8;
+        }
+
+        /* File Info (Hidden by default) */
+        .file-info {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 12px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #2a63f0;
+            font-weight: 600;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .file-info.show {
+            display: flex;
+        }
+
+        /* Action Buttons Area */
+        .action-area {
+            display: none; /* Hidden until file selected */
+            margin-top: 30px;
+            animation: slideUp 0.4s ease;
+        }
+        
+        .action-area.show {
+            display: block;
+        }
+
+        .btn-analyze {
+            background-color: #10b981; /* Green for go */
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-analyze:hover {
+            background-color: #059669;
+            transform: scale(1.02);
+        }
+        
+        .btn-analyze:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading Animation */
+        .loader {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hidden Input */
+        #fileInput {
+            display: none;
+        }
+
+        /* Footer Link */
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #2a63f0;
+        }
+
+        /* Progress Bar for Analysis */
+        .progress-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            height: 8px;
+            display: none;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2a63f0;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .status-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #64748b;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Sama -->
+        <header class="page-header">
+             <a href="index.html" class="logo">
+                <!-- LOGO KAMU -->
+                <img src="logo.png.png" alt="Careerly Logo">
+            </a>
+            <div class="lang-selector">🌐 IND</div>
+        </header>
+
+        <main class="main-content">
+            <h1>Upload Your Resume</h1>
+            <p class="subtitle">We’ll analyze your resume to auto-fill your profile details.<br>Supports PDF, DOCX, TXT up to 5MB.</p>
+
+            <!-- Area Drag & Drop -->
+            <div class="upload-area" id="dropZone">
+                <svg class="upload-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14C0 17.31 2.69 20 6 20H19C21.76 20 24 17.76 24 15C24 12.36 21.95 10.22 19.35 10.04ZM14 13V17H10V13H7L12 8L17 13H14Z"/>
+                </svg>
+                
+                <div class="upload-text">Drag & drop your resume here</div>
+                <div class="upload-subtext">or click to browse from your computer</div>
+                
+                <button class="btn-browse" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
+            </div>
+
+            <!-- Tampilan Nama File -->
+            <div class="file-info" id="fileInfo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span id="fileName">No file selected</span>
+            </div>
+
+            <!-- Tombol Analisa (Muncul setelah file dipilih) -->
+            <div class="action-area" id="actionArea">
+                <button class="btn-analyze" id="btnAnalyze" onclick="processFile()">
+                    <span class="btn-text">Analyze & Continue</span>
+                    <div class="loader"></div>
+                </button>
+                
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="status-text" id="statusText">Reading document structure...</div>
+            </div>
+
+            <a href="index.html" class="back-link">← Back to selection</a>
+        </main>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileNameDisplay = document.getElementById('fileName');
+        const actionArea = document.getElementById('actionArea');
+        const btnAnalyze = document.getElementById('btnAnalyze');
+        const btnText = document.querySelector('.btn-text');
+        const loader = document.querySelector('.loader');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const statusText = document.getElementById('statusText');
+
+        // Fungsi saat file dipilih via tombol
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                showFile(this.files[0]);
+            }
+        });
+
+        // Efek Drag & Drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+
+        // Handle saat file didrop
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0) {
+                showFile(files[0]);
+                fileInput.files = files; 
+            }
+        }
+
+        function showFile(file) {
+            fileNameDisplay.textContent = file.name;
+            fileInfo.classList.add('show');
+            actionArea.classList.add('show'); // Tampilkan tombol Analyze
+        }
+
+        // Simulasi Proses Upload & Analisa
+        function processFile() {
+            // Ubah tampilan tombol
+            btnAnalyze.disabled = true;
+            btnText.textContent = "Analyzing Resume...";
+            loader.style.display = "block";
+            
+            // Tampilkan progress bar
+            progressContainer.style.display = "block";
+            statusText.style.display = "block";
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 5;
+                progressFill.style.width = progress + "%";
+                
+                // Ubah status text secara dinamis
+                if (progress === 30) statusText.textContent = "Extracting contact information...";
+                if (progress === 60) statusText.textContent = "Parsing work experience...";
+                if (progress === 90) statusText.textContent = "Finalizing profile data...";
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    btnText.textContent = "Complete!";
+                    loader.style.display = "none";
+                    
+                    // Jeda sebentar sebelum redirect
+                    setTimeout(() => {
+                        // Redirect ke halaman editor
+                        // Karena kita belum punya file editor.html asli, ini akan error 404 jika diklik
+                        // Tapi ini menunjukkan alurnya akan ke sana.
+                        window.location.href = 'editor.html'; 
+                    }, 800);
+                }
+            }, 100); // Kecepatan loading (makin kecil makin cepat)
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Careerly</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS untuk Halaman Login */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+            background: linear-gradient(120deg, #f7f8fc 50%, #eef2f9 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+        }
+
+        .logo img {
+            height: 55px;
+        }
+
+        /* --- Kotak Form Login --- */
+        .login-container {
+            background-color: #fff;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .user-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #eef2f9;
+            margin: 0 auto 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: #2a63f0;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #777;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: #f0f1f5;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #0d59f2, #24cff4);
+            margin-top: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .forgot-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            body { background: #fff; align-items: flex-start; }
+            .logo { position: static; margin-bottom: 30px; text-align: center;}
+            .login-container { box-shadow: none; padding: 10px;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <a href="index.html" class="logo">
+            <img src="logo.png.png" alt="Careerly Logo">
+        </a>
+
+        <div class="login-container">
+            <div class="user-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,12c2.21,0,4-1.79,4-4s-1.79-4-4-4-4,1.79-4,4,1.79,4,4,4Zm0,2c-2.67,0-8,1.34-8,4v2H20v-2c0-2.66-5.33-4-8-4Z"/></svg>
+            </div>
+            <form>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password">
+                </div>
+                <button type="submit" class="login-btn">LOGIN</button>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
